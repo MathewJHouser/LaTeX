@@ -1,0 +1,164 @@
+\documentclass{article}
+
+\usepackage[version=3]{mhchem} % Package for chemical equation typesetting
+\usepackage{siunitx} % Provides the \SI{}{} and \si{} command for typesetting SI units
+\usepackage{graphicx} % Required for the inclusion of images
+\usepackage{natbib} % Required to change bibliography style to APA
+\usepackage{amsmath} % Required for some math elements 
+
+
+\setlength\parindent{0pt} % Removes all indentation from paragraphs
+
+\pdfpagewidth 8.5in
+\pdfpageheight 11in
+
+\renewcommand{\labelenumi}{\alph{enumi}.} % Make numbering in the enumerate environment by letter rather than number (e.g. section 6)
+
+%\usepackage{times} % Uncomment to use the Times New Roman font
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT INFORMATION
+%----------------------------------------------------------------------------------------
+
+\title{Morley's Trisector Theorem} % Title
+
+\author{U of SC MATH 532: Modern Geometry, Final Project \\\\ Mathew Houser} % Author name
+
+\date{December 10, 2021} % Date for the report
+
+\begin{document}
+
+\maketitle % Insert the title, author and date
+
+Euclid’s \textit{Elements} has been considered the centerpiece of geometry for centuries. The influence of Euclid’s work inspired the training of Mathematicians throughout history to follow the rules of classical Euclidean geometry, specifically regarding the use of only a compass and straight edge in producing geometric constructions. While this approach has led to many brilliant and remarkable achievements, the restrictions of classical Euclidean geometry results in the incapability to perform certain actions such as doubling the cube and squaring the circle. In the early nineteenth century, angle trisection was proven to be impossible under classical conditions, however, it is possible to complete this construction with the addition of a marked ruler through neusis construction. Historically, mathematicians have long demonstrated an intense proclivity for following the rules of classical geometry, inadvertently creating a psychological barrier preventing the exploration of trisected angles. For this reason, Morley’s Trisector Theorem came as a shocking result to many followers of mathematics. Over time, Morley’s Theorem gained in popularity and acquired the name ‘Morley’s Miracle Theorem’ as a reference to both the simplicity and beauty of the result, as well as the timeframe for which the theorem remained undiscovered. The theorem is as follows.
+
+\begin{figure}[h]
+\centerline{\includegraphics{Kim.jpg}}
+\end{figure}
+
+\textbf{Theorem (Morley).} \textit{The intersections of the adjacent pairs of angle trisectors of an arbitrary triangle are the vertices of an equilateral triangle.}\\
+
+The original proof of this theorem, given by Frank Morley upon its discovery in 1899, stemmed from his results on algebraic curves tangent to a given number of lines. Since the discovery of this theorem, there have been many attempts to find a simple, concise, elementary proof.\\
+
+\textbf{Proof:$^{[1]}$} Let $\angle{A}=3\alpha{}$, $\angle{B}=3\beta{}$, and $\angle{C}=3\gamma{}$. Then, $\alpha{}+\beta{}+\gamma{}=60^{\circ}$. \\
+Assume now that the circumcircle of $\Delta{}ABC$ has a radius equal to one. It follows that $AB=2\sin(3\gamma{})$, $BC=2\sin(3\alpha{})$, and $AC=2\sin(3\beta{})$. Consider now $\Delta{}BPC$. By the Law of Sines:
+\begin{center}
+$\frac{BP}{\sin (\gamma)} = \frac{BC}{\sin (180^{\circ} - \beta - \gamma)}= 2\frac{\sin (3\alpha)}{\sin (\beta + \gamma)}= 2\frac{\sin (3\alpha)}{\sin (60^{\circ} - \alpha)}$.\\
+\end{center}
+Hence $BP = 2\frac{\sin (3\alpha)\sin (\gamma)}{\sin (60^{\circ} - \alpha)}$. To simplify, note that
+\begin{align}
+\sin (3\alpha) &= 3\sin (\alpha) - 4\sin^{3}(\alpha)\\
+&= 4\sin (\alpha)[(\sqrt{3}/2)^{2} - \sin^{2}(\alpha)]\\
+&= 4\sin (\alpha)[\sin^{2}(60^{\circ}) - \sin^{2}(\alpha)]\\
+&= 4\sin (\alpha)(\sin (60^{\circ}) + \sin (\alpha))(\sin (60^{\circ}) - \sin (\alpha))\\
+&= 4\sin (\alpha) 2\sin[(60^{\circ} + \alpha)/2]\cos[(60^{\circ} - \alpha)/2] 2\sin[(60^{\circ} - \alpha)/2]\cos[(60^{\circ} + \alpha)/2]\\
+& = 4\sin (\alpha)\sin (60^{\circ} + \alpha)\sin (60^{\circ} - \alpha).
+\end{align}
+Thus BP simplifies to $8\sin (\alpha)\sin (\gamma)\sin (60^{\circ} + \alpha)$.\\
+Similarly, $BR = 8\sin (\gamma)\sin (\alpha)\sin (60^{\circ} + \gamma)$.\\
+
+Now Consider $\Delta{}BPR$. Applying the Law of Cosines yields: 
+\begin{center}
+$PR^{2} = BP^{2} + BR^{2} - 2 BP\cdot BR \cos (\beta)=64\sin^{2}(\alpha)\sin^{2}(\gamma)[\sin^{2}(60^{\circ} + \alpha) + \sin^{2}(60^{\circ} + \gamma) - 2\sin (60^{\circ} + \alpha)\sin (60^{\circ} + \gamma)\cos (\beta)].$\\
+\end{center}
+
+Notice now that $(60^{\circ} + \alpha) + (60^{\circ} + \gamma) + \beta = 180^{\circ}$. Hence, there exists a triangle with angles
+ $(60^{\circ} + \alpha)$, $(60^{\circ} + \gamma)$, and $\beta$. Moreover, this describes the existence of a whole family of similar triangles. Out of this family, choose the triangle with the circumscribed radius equal to 1 and apply the Law of Cosines: 
+$\sin^{2}(\beta) = \sin^{2}(60^{\circ} + \alpha) + \sin^{2}(60^{\circ} + \gamma) - 2\sin (60^{\circ} + \alpha)\sin (60^{\circ} + \gamma)\cos (\beta)$. This yields $PR = 8\sin (\alpha)\sin (\beta)\sin (\gamma)$,
+which is symmetric in $\alpha$, $\beta$, and $\gamma$. QR and PQ are similarly found to be equal to the same expression. Thus, PR=PQ=QR, and therefore $\Delta{} PQR$ is equilateral. \\
+
+
+\textbf{Definition:} The equilateral triangle PQR produced via the application of Morley's Theorem is called the First Morley Triangle of triangle ABC.\\
+
+After assuring the validity of Morley's Theorem, mathematicians began to ask more questions about the construction, for example:\\
+
+\textbf{Corollary 1.} The maximum value of the ratio between the area of Morley's Triangle and the Initial Triangle is $\frac{64}{3} \sin^{6} (\frac{\pi}{9})$ (approximately 0.03415 or 3.415\%), and this value is obtained only when the initial triangle is also equilateral.
+
+\textbf{Proof:$^{[2]}$} The area of a triangle is given by $A=\frac{\mbox{Base}\times\mbox{Height}}{2}$. If the triangle is equilateral, that is, if all sides have the same length l, then the base is l and the height is $\frac{\sqrt{3}}{2}l$, whereby $A=\frac{\sqrt{3}}{4}l^{2}$. In the case of Morley’s triangle, we see that
+\begin{center}
+$l=8R\sin\frac{a}{3}\sin\frac{b}{3}\sin\frac{c}{3}$, then\\
+$A=\frac{\sqrt{3}}{4}\left(8R\sin\frac{a}{3}\sin\frac{b}{3}\sin\frac{c}{3}\right)^{2}=16\sqrt{3}R^{2}\sin^{2}\frac{a}{3}\sin^{2}\frac{b}{3}\sin^{2}\frac{c}{3}$\\
+\end{center}
+Now using the law of sines, calculate the area of the original triangle. Let R be the circumradius of $\Delta{}ABC$, then the sides are $2R\sin a, 2R \sin b$ and $2R \sin c$. Taking the base as $2R \sin a$, we calculate the height, $2R \sin b \sin c$, hence
+\begin{center}
+$A=\frac{2R \sin a \cdot 2R \sin b \sin c}{2} =2R^2 \sin a \sin b \sin c.$\\
+\end{center}
+And thus, the ratio of the areas is therefore equal to:
+\begin{center}
+$r=\frac{16\sqrt{3}R^{2}\sin^{2}\frac{a}{3}\sin^{2}\frac{b}{3}\sin^{2}\frac{c}{3}}{2R^2 \sin a \sin b \sin c}=$
+$=8\sqrt{3} \frac{\sin^{2}\frac{a}{3}\sin^{2}\frac{b}{3}\sin^{2}\frac{c}{3}}{\sin a \sin b \sin c}$.
+\end{center}
+Considering the function
+$f(x,y,z)= 8\sqrt{3} \frac{\sin^{2}\frac{x}{3}\sin^{2}\frac{y}{3}\sin^{2}\frac{z}{3}}{\sin x \sin y \sin z}$
+restricted to the values x, y and z such that $x,y,z>0$ and $x+y+z=\pi$, we find, using the method of Lagrange multipliers, that this function has a critical point (a,b,c) when g(a)=g(b)=g(c), with $g(x)=2\cot\frac{x}{3}-3\cot x$. The function g(x) defined in the interval $(0,\pi)$ is not injective but, however, is continuous and differentiable, and only has one critical point.  Then the points a, b and c cannot all be different (otherwise, the function g(x) would have at least two different critical points, which is not true). Assuming, for example, that a=b, then $c=\pi-a-b=\pi-2a>0$ whereby $0<a<\frac{\pi }{2}$ and we have $g(a)=g(\pi -2a)$, being $\frac{\pi }{3}$ the single zero of the function $g(x)-g(\pi -2x)$ in the interval $(0,\frac{\pi }{2})$.\\
+\begin{figure}[h]
+\centerline{\includegraphics[scale=0.32]{area.png}}
+\end{figure}\\
+It is therefore proved that $a=b=c=\frac{\pi}{3}$, that is, the initial triangle is equilateral, and the maximum value of the ration between the areas is:\\
+\begin{center}
+$\begin{array}{lll}
+f\left(\frac{\pi}{3},\frac{\pi}{3},\frac{\pi}{3}\right) & = & 8\sqrt{3}\frac{\left(\sin^{2}\frac{\pi}{9}\right)^{3}}{\left(\sin\frac{\pi}{3}\right)^{3}}\\
+ & = & 8\sqrt{3}\frac{\sin^{6}\frac{\pi}{9}}{\left(\frac{\sqrt{3}}{2}\right)^{3}}\\
+ & = & \frac{64}{3}\sin^{6}\frac{\pi}{9}
+\end{array}$
+\end{center}\\
+Many questions about the Area of these Morley Triangles also happened to lead to questions regarding their perimeters:  \\
+
+\textbf{Corollary 2.} The maximum ratio between the perimeters of the triangles is $\frac{8}{\sqrt{3}} \sin^{3} \frac{\pi}{9}$ (approximately 0.18479 or 18.479\%)\\
+
+\textbf{Proof:$^{[2]}$} The perimeter of Morley’s triangle is given by $3l=24R\sin\frac{a}{3}\sin\frac{b}{3}\sin\frac{c}{3}$, while the perimeter of the initial triangle is $8R\cos\frac{a}{2}\cos\frac{b}{2}\cos\frac{c}{2}$.\\
+
+The ratio of the perimeters is therefore given by:\\
+\begin{center}
+$r=\frac{24R\sin\frac{a}{3}\sin\frac{b}{3}\sin\frac{c}{3}}{8R\cos\frac{a}{2}\cos\frac{b}{2}\cos\frac{c}{2}}=\frac{3\sin\frac{a}{3}\sin\frac{b}{3}\sin\frac{c}{3}}{\cos\frac{a}{2}\cos\frac{b}{2}\cos\frac{c}{2}}$.
+\end{center}
+Considering the function
+\begin{center}$f(x,y,z)=\frac{3\sin\frac{x}{3}\sin\frac{y}{3}\sin\frac{z}{3}}{\cos\frac{x}{2}\cos\frac{y}{2}\cos\frac{z}{2}}$
+\end{center}
+restricted to the values of x, y and z such that $x,y,z>0$ and $x+y+z=\pi$, we find, using the method of Lagrange multipliers, that this function has a critical point $(a,b,c)$ when $g(a)=g(b)=g(c)$, with $g(x)=2 \cot \frac{x}{3}+3\tan \frac{x}{2}$. The function $g(x)$ defined in the interval $(0,\pi)$ is not injective, but it is continuous, differentiable, and only has one critical point. Then the points a, b and c cannot all be different (otherwise, the function g(x) would have at least two different critical points, which is not true). Assuming, for example, that a=b, then $c=\pi -a-b= \pi - 2a >0$ whereby $0<a<\frac{\pi }{2}$ and we have $g(a)=g(\pi -2a)$, being $\frac{\pi}{3}$ the single zero of the function $g(x)-g(\pi -2x)$ in the interval $(0,\frac{\pi }{2})$.\\
+\begin{figure}[h]
+\centerline{\includegraphics[scale=0.35]{Perimeter.png}}
+\end{figure}\\
+It is therefore proved that $a=b=c=\frac{\pi}{3}$, that is, the initial triangle is equilateral, and the maximum value of the ratio between the perimeters is:\\
+
+\begin{center}
+$\begin{array}{lll}
+f\left(\frac{\pi}{3},\frac{\pi}{3},\frac{\pi}{3}\right) & = & \frac{3\left(\sin \frac{\pi}{9}\right)^{3}}{\left(\cos\frac{\pi}{6}\right)^{3}}\\
+ & = & \frac{3 \sin^{3}\frac{\pi}{9}}{\left(\frac{\sqrt{3}}{2}\right)^{3}}\\
+ & = & \frac{8}{\sqrt{3}}\sin^{3}\frac{\pi}{9}\\
+\end{array}$
+\end{center}\\
+
+
+
+
+\textbf{Other Variations on the Morley Theorem$^{[5]}$}\\
+
+\begin{figure}[h]
+\centerline{\includegraphics[scale=0.5]{InA.png}}
+\end{figure}\\
+
+
+\textbf{Figure 4.} "An even more beautiful result is obtained by taking the intersections of the exterior, as well as interior, angle trisectors, as shown above. In addition to the interior equilateral triangle formed by the interior trisectors, four additional equilateral triangles are obtained, three of which have sides which are extensions of a central triangle$^{[3]}$."
+
+\begin{figure}[h]
+\centerline{\includegraphics[scale=0.5]{foo.png}}
+\end{figure}\\
+
+\textbf{Figure 5.} "A generalization of Morley's theorem was discovered by Morley in 1900 but first published by Taylor and Marr (1914). Each angle of a triangle $\Delta{}ABC$ has six trisectors, since each interior angle trisector has two associated lines making angles of 120 degrees with it. The generalization of Morley's theorem states that these trisectors intersect in 27 points (denoted $D_{(ij)}, E_{(ij)}, F_{(ij)}$, for $i,j=0, 1, 2$) which lie six by six on nine lines. Furthermore, these lines are in three triples of parallel lines, $(D_{(22)}E_{(22)}, E_{(12)}D_{(21)}, F_{(10)}F_{(01)}), (D_{(22)}F_{(22)},\\ F_{(21)}D_{(12)}, E_{(01)}E_{(10)})$, and $(E_{(22)}F_{(22)}, F_{(12)}E_{(21)}, D_{(10)}D_{(01)})$, making angles of 60 degrees with one another $^{[4]}$." \\
+
+\begin{center}
+    \textbf{Works Cited}
+\end{center}
+
+[1] Bogomolny, A. "Morley's Miracle." http://www.cut-the-knot.org/triangle/Morley/index.shtml.\\
+
+[2]“Morley's Theorem Introduction.” Morley's Theorem Introduction, Atractor, https://www.atractor.pt/mat/morley/index-\_en.html. \\
+
+[3]Wells, D. "The Penguin Dictionary of Curious and Interesting Geometry." London: Penguin, pp. 154-155, 1991.\\
+
+[4]Taylor, F. G. and Marr, W. L. "The Six Trisectors of Each of the Angles of a Triangle." Proc. Edinburgh Math. Soc. 32, 119-131, 1914.\\
+
+[5]Weisstein, Eric W. "Morley's Theorem." From MathWorld--A Wolfram Web Resource. https://mathworld.wolfram.com/MorleysTheorem.html\\
+
+\end{document}
